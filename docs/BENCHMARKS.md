@@ -52,7 +52,7 @@ GPU: RTX 5060 Laptop (8 GB), PyTorch 2.11, fp16, CUDA graphs where possible, med
 |---|---|---|---|
 | BrahmaSR-T3-L vs LAPAR-C | 31.74 / 25.52 vs 31.69 / 25.50 | 6.1 vs 45.6 ms | Equal or better, **7.4x faster** |
 | BrahmaSR-708k vs LAPAR-B | 31.95 / 25.82 vs 31.93 / 25.83 | 11.8 vs 67.6 ms | Equal, **5.8x faster** |
-| BrahmaSR-100k vs PlainUSR-S (same recipe) | 31.55 / 25.27 vs 31.32 / 25.10 | 2.33 vs 2.40 ms | **+0.24 dB** at equal time |
+| BrahmaSR-100k vs PlainUSR-S (same recipe, one seed each) | 31.55 / 25.27 vs 31.32 / 25.10 | 2.33 vs 2.40 ms | **+0.24 dB** at equal time |
 | BrahmaSR-708k vs PlainUSR-L (same recipe) | 31.95 / 25.82 vs 31.87 / 25.75 | 11.8 vs 15.4 ms | Better on all 4 sets, 24% less time |
 | BrahmaSR-6k vs ECBSR-M4C8 (same recipe) | 30.80 / 24.62 vs 30.40 / 24.33 | 0.93 vs 0.54 ms | +0.40 dB |
 | BrahmaSR-708k vs SPAN-S (released) | 31.95 / 25.82 vs 32.20 / 26.13 | 11.8 vs 10.0 ms | **SPAN-S wins** |

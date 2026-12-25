@@ -48,7 +48,7 @@ PSNR values are Y channel; "x3" etc. is the upscaling factor.
 - **Nov 22, survey.** Compared against ECBSR, SESR, SMFANet, SAFMN, ShuffleMixer, MAN, RLFN and PlainUSR.
   Conclusion: BrahmaSR's case is quality per millisecond, not quality per weight.
 - **Nov 27, tiny tier.** Final 6k / 22k / 32k / 100k models. The 100k model beats PlainUSR-S by 0.24 dB at equal
-  time under the same recipe.
+  time under the same recipe (Set5, one seed each).
 - **Dec 2-3, 708k model.** A plain deep-narrow network (width 64, 20 layers) reaches 31.95 / 25.82 dB at x4 in
   11.8 ms, beating PlainUSR-L retrained with the same recipe on all four sets at 24% less time.
 - **Dec 7, deployment checks.** Simulated INT8 costs at most 0.09 dB (ESPCN 0.16). JPEG-aware training adds up to

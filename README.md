@@ -19,7 +19,8 @@ with the same evaluation code. Rival models use their released weights.*
 
 ## Highlights
 
-All numbers are measured, not copied from papers. BrahmaSR rows are means over three training seeds unless noted.
+All numbers are measured, not copied from papers. BrahmaSR rows are means over three training seeds, except
+BrahmaSR-100k (one seed so far). ECBSR and PlainUSR retrained with my recipe are also one seed.
 
 - **The 665 CE rule on its own beats bicubic.** As a fixed filter it is above bicubic on Set5, Set14, BSD100 and
   Urban100 at x2, x3 and x4 (by 0.16 to 0.18 dB at x2), with 9 multiply-adds per output pixel instead of 16.
@@ -29,7 +30,7 @@ All numbers are measured, not copied from papers. BrahmaSR rows are means over t
 - **Same quality as LAPAR at 6 to 7 times the speed.** LAPAR is the closest earlier design (fixed filters plus a
   learned correction). At x4, BrahmaSR-T3-L equals or beats LAPAR-C on all four sets in 6.1 ms against 45.6 ms,
   and the 708k model matches LAPAR-B in 11.8 ms against 67.6 ms.
-- **Beats PlainUSR under the same training recipe.** The 100k model is 0.24 dB above PlainUSR-S at the same GPU
+- **Beats PlainUSR under the same training recipe.** The 100k model is 0.24 dB (Set5, one seed each) above PlainUSR-S at the same GPU
   time, and the 708k model is above PlainUSR-L on all four sets at 24% less time.
 - **Survives 8-bit inference.** Under simulated INT8 inference, BrahmaSR models lose at most 0.09 dB on Set5,
   against 0.16 dB for ESPCN.
@@ -83,7 +84,7 @@ Full tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Raw numbers: [results/](r
 |---|---:|---:|---:|---:|---:|---:|
 | ESPCN (retrained) | 24.8k | 30.20 | 27.32 | 26.76 | 24.19 | 0.66 |
 | **BrahmaSR-T2** | 18.2k | 30.78 | 27.73 | 27.03 | 24.65 | 0.83 |
-| **BrahmaSR-100k** | 95.1k | 31.55 | 28.22 | 27.31 | 25.27 | 2.33 |
+| **BrahmaSR-100k** (1 seed) | 95.1k | 31.55 | 28.22 | 27.31 | 25.27 | 2.33 |
 | **BrahmaSR-T3-L** | 263.9k | 31.74 | 28.31 | 27.39 | 25.52 | 6.14 |
 | **BrahmaSR-708k** | 707.6k | 31.95 | 28.41 | 27.47 | 25.82 | 11.81 |
 | LAPAR-C | 115.3k | 31.69 | 28.30 | 27.38 | 25.50 | 45.58 |
