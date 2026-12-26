@@ -46,18 +46,20 @@ Seed-to-seed spread was 0.05 dB or less on Set5.
 ## 3. x4 quality vs speed
 
 GPU: RTX 5060 Laptop (8 GB), PyTorch 2.11, fp16, CUDA graphs where possible, median of 30 runs, time per
-1920x1080 output frame. Full table: [../results/x4_quality_speed.csv](../results/x4_quality_speed.csv).
+1920x1080 output frame. All models were timed in one session (Dec 26, 2026), twice, in opposite orders, and averaged;
+LAPAR and IMDN completed only the first pass, and match an earlier session within 4%. SwinIR-light could not use CUDA
+graphs. Full table: [../results/x4_quality_speed.csv](../results/x4_quality_speed.csv).
 
 | Comparison | Quality (Set5 / Urban100) | Time | Result |
 |---|---|---|---|
-| BrahmaSR-T3-L vs LAPAR-C | 31.74 / 25.52 vs 31.69 / 25.50 | 6.1 vs 45.6 ms | Equal or better, **7.4x faster** |
-| BrahmaSR-708k vs LAPAR-B | 31.95 / 25.82 vs 31.93 / 25.83 | 11.8 vs 67.6 ms | Equal, **5.8x faster** |
-| BrahmaSR-100k vs PlainUSR-S (same recipe, one seed each) | 31.55 / 25.27 vs 31.32 / 25.10 | 2.33 vs 2.40 ms | **+0.24 dB** at equal time |
-| BrahmaSR-708k vs PlainUSR-L (same recipe) | 31.95 / 25.82 vs 31.87 / 25.75 | 11.8 vs 15.4 ms | Better on all 4 sets, 24% less time |
-| BrahmaSR-6k vs ECBSR-M4C8 (same recipe) | 30.80 / 24.62 vs 30.40 / 24.33 | 0.93 vs 0.54 ms | +0.40 dB |
-| BrahmaSR-708k vs SPAN-S (released) | 31.95 / 25.82 vs 32.20 / 26.13 | 11.8 vs 10.0 ms | **SPAN-S wins** |
-| BrahmaSR-708k vs IMDN (released) | 31.95 / 25.82 vs 32.20 / 26.04 | 11.8 vs 17.9 ms | IMDN better, slower |
-| BrahmaSR-T3-L vs PlainUSR-M (released) | 31.74 / 25.52 vs 31.79 / 25.68 | 6.1 vs 5.8 ms | **PlainUSR-M wins** |
+| BrahmaSR-T3-L vs LAPAR-C | 31.74 / 25.52 vs 31.69 / 25.50 | 6.4 vs 45.7 ms | Equal or better, **7.2x faster** |
+| BrahmaSR-708k vs LAPAR-B | 31.95 / 25.82 vs 31.93 / 25.83 | 12.0 vs 67.7 ms | Equal, **5.6x faster** |
+| BrahmaSR-100k vs PlainUSR-S (same recipe, 3 seeds each) | 31.55 / 25.27 vs 31.32 / 25.11 | 2.42 vs 2.60 ms | **+0.23 / +0.17 dB** at equal time |
+| BrahmaSR-708k vs PlainUSR-L (same recipe) | 31.95 / 25.82 vs 31.87 / 25.75 | 12.0 vs 15.5 ms | Better on all 4 sets, 22% less time |
+| BrahmaSR-6k vs ECBSR-M4C8 (same recipe) | 30.80 / 24.62 vs 30.40 / 24.33 | 0.97 vs 0.54 ms | +0.40 dB, but slower |
+| BrahmaSR-708k vs SPAN-S (released) | 31.95 / 25.82 vs 32.20 / 26.13 | 12.0 vs 10.1 ms | **SPAN-S wins** |
+| BrahmaSR-708k vs IMDN (released) | 31.95 / 25.82 vs 32.20 / 26.04 | 12.0 vs 18.6 ms | IMDN better, slower |
+| BrahmaSR-T3-L vs PlainUSR-M (released) | 31.74 / 25.52 vs 31.79 / 25.68 | 6.4 vs 6.1 ms | **PlainUSR-M wins** |
 
 ## 4. CPU (x4, 320x180 to 1280x720, fp32, ms)
 
@@ -101,7 +103,9 @@ than the 708k model, so only the 16-thread results support a CPU speed claim.
 BrahmaSR rows are short screening runs (30k iterations, one seed). JPEG-aware training trades about 0.2 dB on clean images for
 0.9 to 1.2 dB on compressed ones.
 
-## 7. Perceptual quality (LPIPS, x3, lower is better, mean of 3 seeds)
+## 7. Perceptual quality (LPIPS, lower is better)
+
+x3, mean of 3 seeds:
 
 | Model | Set5 | Set14 | BSD100 | Urban100 |
 |---|---:|---:|---:|---:|
@@ -109,6 +113,23 @@ BrahmaSR rows are short screening runs (30k iterations, one seed). JPEG-aware tr
 | FSRCNN-s | 0.161 | 0.266 | 0.356 | 0.295 |
 | ESPCN | 0.152 | 0.254 | 0.343 | 0.268 |
 | BrahmaSR-T2 | 0.137 | 0.233 | 0.314 | 0.222 |
+| BrahmaSR-T3 | 0.133 | 0.225 | 0.300 | 0.191 |
+| BrahmaSR-T3-L | 0.131 | 0.223 | 0.296 | 0.179 |
+
+x4, mean of 3 seeds (BrahmaSR-100k: 1 seed):
+
+| Model | Set5 | Set14 | BSD100 | Urban100 |
+|---|---:|---:|---:|---:|
+| Bicubic | 0.344 | 0.441 | 0.529 | 0.475 |
+| ESPCN | 0.232 | 0.350 | 0.445 | 0.365 |
+| BrahmaSR-6k | 0.209 | 0.325 | 0.420 | 0.326 |
+| BrahmaSR-T2 | 0.206 | 0.321 | 0.414 | 0.317 |
+| BrahmaSR-22k | 0.197 | 0.314 | 0.408 | 0.297 |
+| BrahmaSR-32k | 0.191 | 0.310 | 0.404 | 0.285 |
+| BrahmaSR-100k | 0.190 | 0.307 | 0.399 | 0.273 |
+| BrahmaSR-T3 | 0.191 | 0.306 | 0.399 | 0.276 |
+| BrahmaSR-T3-L | 0.186 | 0.304 | 0.395 | 0.260 |
+| BrahmaSR-708k | 0.183 | 0.300 | 0.389 | 0.246 |
 
 ## 8. Ablations (x3, 3 seeds, Set5 / Urban100 / DIV2K-val PSNR)
 

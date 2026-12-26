@@ -43,12 +43,12 @@ PSNR values are Y channel; "x3" etc. is the upscaling factor.
 - **Nov 20, back to the roots.** Tested further classical ideas (Bhaskara-style rational activations, classical
   kernel dictionaries, directional differences). All within noise at this size, which is reported as a finding.
 
-## Phase 4: Finding where it wins (Nov 22 - Dec 17)
+## Phase 4: Finding where it wins (Nov 22 - Dec 26)
 
 - **Nov 22, survey.** Compared against ECBSR, SESR, SMFANet, SAFMN, ShuffleMixer, MAN, RLFN and PlainUSR.
   Conclusion: BrahmaSR's case is quality per millisecond, not quality per weight.
 - **Nov 27, tiny tier.** Final 6k / 22k / 32k / 100k models. The 100k model beats PlainUSR-S by 0.24 dB at equal
-  time under the same recipe (Set5, one seed each).
+  time under the same recipe (Set5, one seed each at this point).
 - **Dec 2-3, 708k model.** A plain deep-narrow network (width 64, 20 layers) reaches 31.95 / 25.82 dB at x4 in
   11.8 ms, beating PlainUSR-L retrained with the same recipe on all four sets at 24% less time.
 - **Dec 7, deployment checks.** Simulated INT8 costs at most 0.09 dB (ESPCN 0.16). JPEG-aware training adds up to
@@ -57,10 +57,12 @@ PSNR values are Y channel; "x3" etc. is the upscaling factor.
 - **Dec 17, CPU benchmark.** With 16 threads, T3-L is about 6x faster than LAPAR-C and the 708k model is the fastest
   model near 700k weights in the test.
 - **Dec, paper.** IEEE-format paper draft written from these measured results.
+- **Dec 26, re-check.** All x4 models re-timed in one session: BrahmaSR is 5.6 to 7.2 times faster than LAPAR at equal
+  quality. The 100k model's lead over PlainUSR-S holds over three seeds each (+0.23 dB Set5, +0.17 dB Urban100).
 
 ## What is next
 
-- Re-time every model in a single session.
+- More training seeds for the retrained ECBSR rivals.
 - Fuse the base filter and first layer into one kernel, to turn the lower operation count into lower time.
 - Test on mobile CPUs and NPUs.
 - Release code and weights with the paper.

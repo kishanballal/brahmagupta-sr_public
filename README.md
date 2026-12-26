@@ -19,22 +19,23 @@ with the same evaluation code. Rival models use their released weights.*
 
 ## Highlights
 
-All numbers are measured, not copied from papers. BrahmaSR rows are means over three training seeds, except
-BrahmaSR-100k (one seed so far). ECBSR and PlainUSR retrained with my recipe are also one seed.
+All numbers are measured, not copied from papers. BrahmaSR rows are means over three training seeds.
+Of the rivals retrained with my recipe, ESPCN, FSRCNN-s and PlainUSR-S are also three seeds; ECBSR and
+PlainUSR-M/L are one.
 
 - **The 665 CE rule on its own beats bicubic.** As a fixed filter it is above bicubic on Set5, Set14, BSD100 and
   Urban100 at x2, x3 and x4 (by 0.16 to 0.18 dB at x2), with 9 multiply-adds per output pixel instead of 16.
 - **Beats ESPCN and FSRCNN-s everywhere.** Retrained with the same recipe, every BrahmaSR model is above both
   on all four test sets at all three scales. At x3, BrahmaSR-T2 reaches 33.08 dB on Set5 against 32.47 dB for
-  ESPCN, with 71% of its weights, and runs in 1.34 ms per 1080p frame against 1.45 ms.
-- **Same quality as LAPAR at 6 to 7 times the speed.** LAPAR is the closest earlier design (fixed filters plus a
-  learned correction). At x4, BrahmaSR-T3-L equals or beats LAPAR-C on all four sets in 6.1 ms against 45.6 ms,
-  and the 708k model matches LAPAR-B in 11.8 ms against 67.6 ms.
-- **Beats PlainUSR under the same training recipe.** The 100k model is 0.24 dB (Set5, one seed each) above PlainUSR-S at the same GPU
-  time, and the 708k model is above PlainUSR-L on all four sets at 24% less time.
-- **Survives 8-bit inference.** Under simulated INT8 inference, BrahmaSR models lose at most 0.09 dB on Set5,
+  ESPCN, with 71% of its weights, and runs in 1.34 ms per 1080p frame against 1.45 ms. (At x4 T2 is slightly slower than ESPCN: 0.87 against 0.73 ms.)
+- **Same quality as LAPAR at 5.6 to 7.2 times the speed.** LAPAR is the closest earlier design (fixed filters plus a
+  learned correction). At x4, BrahmaSR-T3-L equals or beats LAPAR-C on all four sets in 6.4 ms against 45.7 ms,
+  and the 708k model matches LAPAR-B in 12.0 ms against 67.7 ms.
+- **Beats PlainUSR under the same training recipe.** The 100k model is 0.23 dB (Set5, three seeds each) above PlainUSR-S at the same GPU
+  time, and the 708k model is above PlainUSR-L on all four sets at 22% less time.
+- **Survives 8-bit inference.** In one-seed tests under simulated INT8 inference, BrahmaSR models lose at most 0.09 dB on Set5,
   against 0.16 dB for ESPCN.
-- **Handles compressed photos when trained for it.** JPEG-aware training adds 0.6 to 1.2 dB on Set5 for JPEG inputs
+- **Handles compressed photos when trained for it.** In short one-seed tests, JPEG-aware training adds 0.6 to 1.2 dB on Set5 for JPEG inputs
   (quality 50 to 75), at a cost of about 0.2 dB on clean images.
 
 ## How it works
@@ -69,7 +70,7 @@ Only the luminance (Y) channel goes through the network.
 | BrahmaSR-6k | 6.2k | Real-time video, under 1 ms per 1080p frame |
 | BrahmaSR-T2 | 18.2k | Tiny and fast, beats ESPCN with fewer weights |
 | BrahmaSR-22k / 32k | 22.6k / 31.9k | Tiny tier |
-| BrahmaSR-100k | 95.1k | Best quality around 2.3 ms |
+| BrahmaSR-100k | 95.1k | Best quality around 2.4 ms |
 | BrahmaSR-T3 | 130.9k | Mid-size |
 | BrahmaSR-T3-L | 263.9k | Mid-size, residual blocks, about 6 ms |
 | BrahmaSR-708k | 707.6k | Large, plain deep-narrow network, about 12 ms |
@@ -82,17 +83,17 @@ Full tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Raw numbers: [results/](r
 
 | Model | Weights | Set5 | Set14 | BSD100 | Urban100 | GPU ms |
 |---|---:|---:|---:|---:|---:|---:|
-| ESPCN (retrained) | 24.8k | 30.20 | 27.32 | 26.76 | 24.19 | 0.66 |
-| **BrahmaSR-T2** | 18.2k | 30.78 | 27.73 | 27.03 | 24.65 | 0.83 |
-| **BrahmaSR-100k** (1 seed) | 95.1k | 31.55 | 28.22 | 27.31 | 25.27 | 2.33 |
-| **BrahmaSR-T3-L** | 263.9k | 31.74 | 28.31 | 27.39 | 25.52 | 6.14 |
-| **BrahmaSR-708k** | 707.6k | 31.95 | 28.41 | 27.47 | 25.82 | 11.81 |
-| LAPAR-C | 115.3k | 31.69 | 28.30 | 27.38 | 25.50 | 45.58 |
-| LAPAR-B | 313.0k | 31.93 | 28.47 | 27.49 | 25.83 | 67.62 |
-| PlainUSR-M | 165.5k | 31.79 | 28.38 | 27.43 | 25.68 | 5.80 |
-| SPAN-S | 426k | 32.20 | 28.64 | 27.61 | 26.13 | 9.97 |
-| IMDN | 715.2k | 32.20 | 28.58 | 27.56 | 26.04 | 17.86 |
-| SwinIR-light | 897k | 32.45 | 28.76 | 27.70 | 26.48 | 360 |
+| ESPCN (retrained) | 24.8k | 30.20 | 27.32 | 26.76 | 24.19 | 0.73 |
+| **BrahmaSR-T2** | 18.2k | 30.78 | 27.73 | 27.03 | 24.65 | 0.87 |
+| **BrahmaSR-100k** | 95.1k | 31.55 | 28.22 | 27.31 | 25.27 | 2.42 |
+| **BrahmaSR-T3-L** | 263.9k | 31.74 | 28.31 | 27.39 | 25.52 | 6.35 |
+| **BrahmaSR-708k** | 707.6k | 31.95 | 28.41 | 27.47 | 25.82 | 11.99 |
+| LAPAR-C | 115.3k | 31.69 | 28.30 | 27.38 | 25.50 | 45.70 |
+| LAPAR-B | 313.0k | 31.93 | 28.47 | 27.49 | 25.83 | 67.74 |
+| PlainUSR-M | 165.5k | 31.79 | 28.38 | 27.43 | 25.68 | 6.05 |
+| SPAN-S | 426k | 32.20 | 28.64 | 27.61 | 26.13 | 10.11 |
+| IMDN | 715.2k | 32.20 | 28.58 | 27.56 | 26.04 | 18.61 |
+| SwinIR-light | 897k | 32.45 | 28.76 | 27.70 | 26.48 | 408 |
 
 ### All three scales, Set5 / Urban100 PSNR (dB), mean of 3 seeds
 
@@ -110,8 +111,10 @@ Full tables: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Raw numbers: [results/](r
 - The clear win is **quality per millisecond below about 7 ms** on a GPU. Above that, released SPAN-S, IMDN,
   PlainUSR-L and SwinIR-light are still ahead in quality (our 708k model is about 0.25 dB below SPAN-S and IMDN).
 - At equal weight counts, several recent designs (ECBSR, SESR, SMFANet, SAFMN, PlainUSR-M) are as good or better.
-  BrahmaSR's case is speed, not weights.
-- Timings come from one laptop GPU over several sessions; differences under about 10% are not meaningful.
+  BrahmaSR's case is speed, not weights: SMFANet and SAFMN take 20 to 22 ms per frame here, about 3 times T3-L.
+  PlainUSR-M is the exception. It beats T3-L at the same speed.
+- Timings come from one laptop GPU. All x4 GPU times were taken in one session (Dec 26). A few models varied by up to
+  13% between the two passes, so differences under about 10% are not meaningful.
 - On CPU, BrahmaSR is faster than rivals mainly with many threads (16); with 4 threads SPAN-S was faster.
 - Mobile CPUs and NPUs were not tested.
 
@@ -142,6 +145,7 @@ The project went from an idea to a paper draft in about seven weeks. Full timeli
 | Nov 27 | Tiny tier finalised against ECBSR and PlainUSR under the same recipe |
 | Dec 7 | 708k model beats same-recipe PlainUSR-L; INT8 and JPEG-aware tests |
 | Dec 17 | CPU benchmark; IEEE-format paper draft |
+| Dec 26 | All x4 models re-timed in one session; 100k vs PlainUSR-S lead confirmed over three seeds |
 
 ## Citation
 
